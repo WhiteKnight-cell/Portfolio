@@ -27,7 +27,7 @@ const $$ = s => document.querySelectorAll(s);
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 document.body.classList.add("page-enter");
 document.body.addEventListener("animationend", e => {
-  if (e.target === document.body && e.animationName === "page-open") {
+  if (e.target === $("main") && e.animationName === "content-enter") {
     document.body.classList.remove("page-enter");
   }
 });
@@ -62,9 +62,9 @@ document.addEventListener("click", e => {
   const fallback = window.setTimeout(() => {
     document.body.removeEventListener("animationend", finishTransition);
     navigate();
-  }, 700);
+  }, 500);
   function finishTransition(event) {
-    if (event.target !== document.body || event.animationName !== "page-turn") return;
+    if (event.target !== $("main") || event.animationName !== "content-leave") return;
     window.clearTimeout(fallback);
     document.body.removeEventListener("animationend", finishTransition);
     navigate();
