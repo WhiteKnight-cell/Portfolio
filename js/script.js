@@ -1,5 +1,5 @@
 /* ===== EDIT THESE ===== */
-const LINKS = { email: "donayreryanm@gmail.com", github: "", linkedin: "https://www.linkedin.com/in/ryan-bill-donayre-0ba58135a" }; // e.g. github: "https://github.com/username"
+const LINKS = { email: "donayreryanm@gmail.com", github: "https://github.com/WhiteKnight-cell", linkedin: "https://www.linkedin.com/in/ryan-bill-donayre-0ba58135a" };
 const FORM_ENDPOINT = ""; // e.g. "https://formspree.io/f/yourFormId"
 
 // Copy one block to add a project. Leave github/demo "" if unavailable.
@@ -23,6 +23,54 @@ const PROJECTS = [
 
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+document.body.classList.add("page-enter");
+document.body.addEventListener("animationend", e => {
+  if (e.target === document.body && e.animationName === "page-open") {
+    document.body.classList.remove("page-enter");
+  }
+});
+window.addEventListener("pageshow", e => {
+  if (!e.persisted) return;
+  document.body.classList.remove("page-leave", "page-enter");
+  void document.body.offsetWidth;
+  document.body.classList.add("page-enter");
+});
+
+let isNavigating = false;
+document.addEventListener("click", e => {
+  const target = e.target;
+  if (!(target instanceof Element)) return;
+  const link = target.closest("a[href]");
+  if (!(link instanceof HTMLAnchorElement) || e.defaultPrevented || e.button !== 0 ||
+      e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.hasAttribute("download") ||
+      (link.target && link.target.toLowerCase() !== "_self")) return;
+
+  const destination = new URL(link.href, location.href);
+  if (destination.origin !== location.origin ||
+      (destination.pathname === location.pathname && destination.search === location.search) ||
+      prefersReducedMotion.matches) return;
+
+  e.preventDefault();
+  if (isNavigating) return;
+  isNavigating = true;
+  document.body.classList.remove("page-enter");
+  document.body.classList.add("page-leave");
+
+  const navigate = () => location.assign(destination.href);
+  const fallback = window.setTimeout(() => {
+    document.body.removeEventListener("animationend", finishTransition);
+    navigate();
+  }, 700);
+  function finishTransition(event) {
+    if (event.target !== document.body || event.animationName !== "page-turn") return;
+    window.clearTimeout(fallback);
+    document.body.removeEventListener("animationend", finishTransition);
+    navigate();
+  }
+  document.body.addEventListener("animationend", finishTransition);
+});
 
 // Projects
 const linkHTML = (url, label) => url
@@ -78,10 +126,13 @@ themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme === "li
 
 // Active nav link and back-to-top
 function onScroll() {
+  const scrollableHeight = document.documentElement.scrollHeight - innerHeight;
+  const progress = scrollableHeight > 0 ? (scrollY / scrollableHeight) * 100 : 0;
+  document.body.style.setProperty("--scroll-progress", `${progress}%`);
   const current = document.body.dataset.page || "home";
   $$("#links a").forEach(a => {
     const target = a.getAttribute("href").replace(".html", "");
-    a.classList.toggle("active", target === (current === "home" ? "index" : current));
+    a.classList.toggle("active", target === current);
   });
   $("#top").hidden = scrollY < 500;
 }
@@ -90,10 +141,16 @@ onScroll();
 
 // Scroll reveal
 if ("IntersectionObserver" in window) {
+  const revealItems = $$("section > *, .grid > article, .projects > article, .timeline > li, footer > *");
+  revealItems.forEach(el => {
+    const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+    el.style.setProperty("--reveal-delay", `${Math.min(siblingIndex, 5) * 90}ms`);
+    el.classList.add("reveal");
+  });
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); }
-  }));
-  $$("section h1, section h2, .timeline li, #certificates article").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+  }), { rootMargin: "0px 0px -40px 0px" });
+  revealItems.forEach(el => io.observe(el));
 }
 
 // Contact form
