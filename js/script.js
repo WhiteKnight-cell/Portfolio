@@ -95,6 +95,26 @@ if (projectList) {
   });
 }
 
+// Certificate filters
+const certificateList = $("#certificate-list");
+if (certificateList) {
+  const filters = $$(".certificate-filter");
+  const cards = certificateList.querySelectorAll(".credential-card");
+  const count = $("#certificate-count");
+  filters.forEach(button => {
+    button.addEventListener("click", () => {
+      const category = button.dataset.filter;
+      let visible = 0;
+      cards.forEach(card => {
+        card.hidden = category !== "all" && card.dataset.category !== category;
+        if (!card.hidden) visible++;
+      });
+      filters.forEach(filter => filter.setAttribute("aria-pressed", String(filter === button)));
+      count.textContent = `${visible} ${visible === 1 ? "credential" : "credentials"}`;
+    });
+  });
+}
+
 // Contact and social links (only filled-in ones become links)
 $$("[data-link]").forEach(el => {
   const key = el.dataset.link, value = LINKS[key];
@@ -174,4 +194,4 @@ if (contactForm) {
     }
   };
 }
-$("#year").textContent = new Date().getFullYear();
+$("#year").textContent = "2027";

@@ -14,12 +14,45 @@
 <main id="main">
   <section id="certificates" class="light page-section">
     <h1 class="page-title">Certificates and Achievements</h1>
-    <div class="grid">
-      <article><div class="thumb">Certificate image</div><h3>mabl Skills Foundations</h3><p>Certification</p></article>
-      <article><div class="thumb">Certificate image</div><h3>Foundational C# with Microsoft</h3><p>Certification</p></article>
-      <article><div class="thumb">Certificate image</div><h3>Academic Excellence Award</h3><p>Award</p></article>
-      <article><div class="thumb">Certificate image</div><h3>Leadership Award</h3><p>Award</p></article>
-      <article><div class="thumb">Certificate image</div><h3>Outstanding Teamwork Award</h3><p>Award</p></article>
+    <div class="certificate-toolbar">
+      <div class="certificate-filters" role="group" aria-label="Filter credentials">
+        <button class="certificate-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="certificate-filter" type="button" data-filter="certification" aria-pressed="false">Certifications</button>
+        <button class="certificate-filter" type="button" data-filter="award" aria-pressed="false">Awards</button>
+      </div>
+      <p id="certificate-count" aria-live="polite">5 credentials</p>
+    </div>
+    <div id="certificate-list" class="grid certificate-grid">
+      <article class="credential-card" data-category="certification">
+        <span class="credential-symbol" aria-hidden="true">✓</span>
+        <span class="credential-type">Certification</span>
+        <h3>mabl Skills Foundations</h3>
+        <span class="credential-number" aria-hidden="true">01</span>
+      </article>
+      <article class="credential-card" data-category="certification">
+        <span class="credential-symbol" aria-hidden="true">✓</span>
+        <span class="credential-type">Certification</span>
+        <h3>Foundational C# with Microsoft</h3>
+        <span class="credential-number" aria-hidden="true">02</span>
+      </article>
+      <article class="credential-card" data-category="award">
+        <span class="credential-symbol" aria-hidden="true">★</span>
+        <span class="credential-type">Award</span>
+        <h3>Academic Excellence Award</h3>
+        <span class="credential-number" aria-hidden="true">03</span>
+      </article>
+      <article class="credential-card" data-category="award">
+        <span class="credential-symbol" aria-hidden="true">★</span>
+        <span class="credential-type">Award</span>
+        <h3>Leadership Award</h3>
+        <span class="credential-number" aria-hidden="true">04</span>
+      </article>
+      <article class="credential-card" data-category="award">
+        <span class="credential-symbol" aria-hidden="true">★</span>
+        <span class="credential-type">Award</span>
+        <h3>Outstanding Teamwork Award</h3>
+        <span class="credential-number" aria-hidden="true">05</span>
+      </article>
     </div>
   </section>
 </main>
