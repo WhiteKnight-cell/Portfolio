@@ -4,7 +4,7 @@
 - **Text:** in `index.html`, search for `[` and replace every placeholder (including the page title).
 - **Pages:** edit `about.html`, `skills.html`, `projects.html`, `education.html`, `certificates.html`, and `contact.html`. Shared navigation and styling are in the existing files.
 - **Skills:** add more `<li>` items inside each `<ul class="tags">`.
-- **Photo:** save it as `assets/images/profile.jpg`, then follow the `PHOTO` comment in `index.html`.
+- **Photo:** save it as `assets/images/profile.png` and update the image in `home.html`.
 - **Projects:** edit `PROJECTS` in `js/script.js`. Put screenshots in `assets/projects/` (16:10 works best). To write each one separately, use:
   `const PROJECTS = [ {title:"...", description:"...", tech:["..."], role:"...", image:"", github:"", demo:""}, ];`
 - **Certificates:** put images in `assets/images/`, follow the `IMAGE` comment, and copy an `<article>` to add more.
