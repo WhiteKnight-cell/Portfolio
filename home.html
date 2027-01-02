@@ -3,46 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My-Portfolio | Ryan Bill M. Donayre</title>
-  <meta name="description" content="Portfolio of Ryan Bill M. Donayre, IT student and aspiring IT professional.">
+  <meta name="theme-color" content="#19211d">
+  <title>Ryan Bill M. Donayre | IT Student &amp; Aspiring IT Professional</title>
+  <meta name="description" content="Portfolio of Ryan Bill M. Donayre, an IT student interested in quality assurance, data analytics, system analysis, and web development.">
   <link rel="icon" href="assets/icons/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
-  <a class="brand" href="home.html">My-Portfolio</a>
-  <button id="menu" class="ctl" aria-expanded="false" aria-controls="links">Menu</button>
-  <nav id="links">
-    <a href="home.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="certificates.html">Certificates</a><a href="contact.html">Contact</a>
+  <a class="brand" href="home.html">My<span>—</span>Portfolio</a>
+  <button id="menu" class="ctl" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation menu">Menu</button>
+  <nav id="links" aria-label="Main navigation">
+    <a href="home.html" aria-current="page">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="certificates.html">Credentials</a><a href="contact.html">Contact</a>
   </nav>
-  <button id="theme" class="ctl">Light mode</button>
+  <button id="theme" class="ctl" type="button" aria-pressed="false">Light mode</button>
 </header>
 
 <main id="main">
   <section id="home" class="dark hero">
-    <div>
-      <h1>Ryan Bill M. Donayre</h1>
-      <p class="role">IT Student / Aspiring IT Professional</p>
-      <p>Hello, I'm Ryan Bill M. Donayre. An aspiring IT professional passionate about technology, programming, and creating meaningful digital experiences.</p>
-      <a class="btn" href="projects.html">Explore My Work</a>
-      <a class="btn ghost" href="contact.html">Contact Me</a>
+    <div class="hero-copy">
+      <p class="eyebrow">Information technology · Quezon City</p>
+      <h1>Ryan Bill<br><span>M. Donayre</span></h1>
+      <p class="role">IT student / Aspiring IT professional</p>
+      <p>I’m interested in how thoughtful technology can make everyday work clearer, more reliable, and easier to use. I’m building my foundation across quality assurance, data, systems, and web development.</p>
+      <div class="actions">
+        <a class="btn" href="projects.html">View my work <span aria-hidden="true">↗</span></a>
+        <a class="btn ghost" href="contact.html">Contact me</a>
+      </div>
     </div>
-    <div class="portrait">
-      <div class="frame"><img src="assets/images/profile.png" alt="Ryan Bill M. Donayre"></div>
+    <div class="hero-visual" aria-label="Portrait of Ryan Bill M. Donayre">
+      <div class="portrait"><img src="assets/images/profile.png" alt="Ryan Bill M. Donayre"></div>
+      <span class="hero-index" aria-hidden="true">IT · 2027</span>
     </div>
   </section>
 </main>
 
 <footer class="dark">
-  <strong class="brand">My-Portfolio</strong>
-  <nav aria-label="Footer"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
-  <ul class="socials"><li data-link="github">GitHub</li><li data-link="linkedin">LinkedIn</li></ul>
-  <p>© <span id="year"></span> Ryan Bill M. Donayre</p>
+  <div class="footer-inner">
+    <a class="brand" href="home.html">My<span>—</span>Portfolio</a>
+    <nav aria-label="Footer navigation"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav>
+    <ul class="socials"><li data-link="github">GitHub</li><li data-link="linkedin">LinkedIn</li></ul>
+    <p>© <span id="year"></span> Ryan Bill M. Donayre</p>
+  </div>
 </footer>
-<a id="top" href="#main" hidden>Back to top</a>
-<dialog id="dialog"><div id="detail"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+<a id="top" href="#main" aria-label="Back to top" hidden>Back to top ↑</a>
 <script src="js/script.js"></script>
 </body>
 </html>

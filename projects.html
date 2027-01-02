@@ -3,22 +3,27 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects | Ryan Bill M. Donayre</title>
-  <meta name="description" content="Projects by Ryan Bill M. Donayre.">
+  <meta name="theme-color" content="#19211d">
+  <meta name="description" content="Selected software and web projects by Ryan Bill M. Donayre.">
   <link rel="icon" href="assets/icons/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="projects">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><a class="brand" href="home.html">My-Portfolio</a><button id="menu" class="ctl" aria-expanded="false" aria-controls="links">Menu</button><nav id="links"><a href="home.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="certificates.html">Certificates</a><a href="contact.html">Contact</a></nav><button id="theme" class="ctl">Light mode</button></header>
+<header class="nav"><a class="brand" href="home.html">My<span>—</span>Portfolio</a><button id="menu" class="ctl" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation menu">Menu</button><nav id="links" aria-label="Main navigation"><a href="home.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="projects.html" aria-current="page">Projects</a><a href="education.html">Education</a><a href="certificates.html">Credentials</a><a href="contact.html">Contact</a></nav><button id="theme" class="ctl" type="button" aria-pressed="false">Light mode</button></header>
 <main id="main">
   <section id="projects" class="light page-section">
+    <p class="eyebrow">Selected work</p>
     <h1 class="page-title">Projects</h1>
+    <p class="section-intro">A closer look at collaborative projects and the problems they set out to solve.</p>
     <div id="project-list" class="projects"></div>
-    <noscript><p>Turn on JavaScript to see the projects.</p></noscript>
+    <noscript><p>Enable JavaScript to see project details.</p></noscript>
   </section>
 </main>
-<footer class="dark"><strong class="brand">My-Portfolio</strong><nav aria-label="Footer"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav><ul class="socials"><li data-link="github">GitHub</li><li data-link="linkedin">LinkedIn</li></ul><p>© <span id="year"></span> Ryan Bill M. Donayre</p></footer>
-<a id="top" href="#main" hidden>Back to top</a><dialog id="dialog"><div id="detail"></div><form method="dialog"><button class="btn">Close</button></form></dialog><script src="js/script.js"></script>
+<footer class="dark"><div class="footer-inner"><a class="brand" href="home.html">My<span>—</span>Portfolio</a><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav><ul class="socials"><li data-link="github">GitHub</li><li data-link="linkedin">LinkedIn</li></ul><p>© <span id="year"></span> Ryan Bill M. Donayre</p></div></footer>
+<a id="top" href="#main" aria-label="Back to top" hidden>Back to top ↑</a><script src="js/script.js"></script>
 </body>
 </html>

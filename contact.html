@@ -3,32 +3,37 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact | Ryan Bill M. Donayre</title>
-  <meta name="description" content="Contact Ryan Bill M. Donayre.">
+  <meta name="theme-color" content="#19211d">
+  <meta name="description" content="Get in touch with Ryan Bill M. Donayre about internships, collaboration, or technology.">
   <link rel="icon" href="assets/icons/favicon.svg">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="contact">
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><a class="brand" href="home.html">My-Portfolio</a><button id="menu" class="ctl" aria-expanded="false" aria-controls="links">Menu</button><nav id="links"><a href="home.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="certificates.html">Certificates</a><a href="contact.html">Contact</a></nav><button id="theme" class="ctl">Light mode</button></header>
+<header class="nav"><a class="brand" href="home.html">My<span>—</span>Portfolio</a><button id="menu" class="ctl" type="button" aria-expanded="false" aria-controls="links" aria-label="Open navigation menu">Menu</button><nav id="links" aria-label="Main navigation"><a href="home.html">Home</a><a href="about.html">About</a><a href="skills.html">Skills</a><a href="projects.html">Projects</a><a href="education.html">Education</a><a href="certificates.html">Credentials</a><a href="contact.html" aria-current="page">Contact</a></nav><button id="theme" class="ctl" type="button" aria-pressed="false">Light mode</button></header>
 <main id="main">
   <section id="contact" class="dark contact page-section">
-    <div>
+    <div class="contact-copy">
+      <p class="eyebrow">Let’s connect</p>
       <h1 class="page-title">Contact me</h1>
-      <p>Email: <span data-link="email">not added yet</span></p>
+      <p>I’m open to conversations about IT internships, early-career opportunities, and thoughtful technology projects. I’d be glad to hear from you.</p>
+      <a class="contact-email" data-link="email">Email Ryan</a>
       <ul class="socials"><li data-link="github">GitHub</li><li data-link="linkedin">LinkedIn</li></ul>
     </div>
     <form id="form">
-      <label>Full name <input name="name" autocomplete="name" required></label>
-      <label>Email address <input name="email" type="email" autocomplete="email" required></label>
-      <label>Subject <input name="subject" required></label>
-      <label>Message <textarea name="message" rows="5" required></textarea></label>
-      <button class="btn">Send message</button>
+      <label for="name">Full name <input id="name" name="name" autocomplete="name" required></label>
+      <label for="email">Email address <input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label for="subject">Subject <input id="subject" name="subject" required></label>
+      <label for="message">Message <textarea id="message" name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Send message</button>
       <p id="status" role="status"></p>
     </form>
   </section>
 </main>
-<footer class="dark"><strong class="brand">My-Portfolio</strong><nav aria-label="Footer"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav><ul class="socials"><li data-link="github">GitHub</li><li data-link="linkedin">LinkedIn</li></ul><p>© <span id="year"></span> Ryan Bill M. Donayre</p></footer>
-<a id="top" href="#main" hidden>Back to top</a><script src="js/script.js"></script>
+<footer class="dark"><div class="footer-inner"><a class="brand" href="home.html">My<span>—</span>Portfolio</a><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a></nav><ul class="socials"><li data-link="github">GitHub</li><li data-link="linkedin">LinkedIn</li></ul><p>© <span id="year"></span> Ryan Bill M. Donayre</p></div></footer>
+<a id="top" href="#main" aria-label="Back to top" hidden>Back to top ↑</a><script src="js/script.js"></script>
 </body>
 </html>
